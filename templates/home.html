@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🧠 Prediksi Penyakit</h1>
+<p>Masukkan gejala yang Anda rasakan untuk memprediksi kemungkinan penyakit.</p>
+
+<form method="POST" action="{{ url_for('predict') }}">
+  <textarea name="gejala" rows="4" placeholder="Contoh: mual, muntah, sakit perut">{{ gejala or '' }}</textarea>
+  <br>
+  <button type="submit">🔍 Prediksi</button>
+</form>
+
+{% if hasil %}
+<div class="hasil">
+  <h3>🩺 Hasil Prediksi:</h3>
+  <p>{{ hasil }}</p>
+</div>
+{% endif %}
+{% endblock %}

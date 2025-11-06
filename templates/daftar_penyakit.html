@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-daftar">
+  <h1>📋 Daftar Penyakit</h1>
+  <p>Berikut daftar beberapa penyakit beserta gejala dan obat yang umum digunakan.</p>
+
+  <table>
+    <tr>
+      <th>Nama Penyakit</th>
+      <th>Gejala</th>
+      <th>Obat</th>
+    </tr>
+    {% for p in data %}
+    <tr>
+      <td>🧠 {{ p.nama }}</td>
+      <td>{{ p.gejala }}</td>
+      <td>💊 {{ p.obat }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
